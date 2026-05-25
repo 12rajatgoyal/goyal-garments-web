@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Goyal Garments | Exquisite Ethnic Wear</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="manifest" href="manifest.json"> 
+    <meta name="description" content="Goyal Garments Agra - Premium Ladies Suits, Ethnic Wear, Designer Kurtis, and Trendy Co-ord sets.">
+    
+    <style>
+        /* Modern Reset & Smooth Scroll */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; } 
+        body { font-family: 'Poppins', sans-serif; background-color: #FDFBFA; color: #2C2C2C; line-height: 1.6; overflow-x: hidden; }
+        a { text-decoration: none; color: inherit; transition: 0.3s; }
+        ul { list-style: none; }
+        :root { --primary-color: #4A040E; --accent-color: #A33A44; }
+
+        /* MASTER STICKY HEADER & INSTALL BANNER */
+        .master-header-wrapper { position: sticky; top: 0; z-index: 2000; background: #FFFFFF; box-shadow: 0 4px 15px rgba(0,0,0,0.06); }
+        
+        .install-banner { display: none; background: linear-gradient(90deg, #4A040E, #8C1C2A); color: white; padding: 10px 15px; align-items: center; justify-content: space-between; border-bottom: 2px solid #D6A7A9; }
+        .install-banner-content { display: flex; align-items: center; gap: 12px; }
+        .install-icon { width: 38px; height: 38px; border-radius: 8px; background: white; padding: 2px; object-fit: contain; }
+        .install-text strong { font-size: 14px; display: block; }
+        .btn-install { background: #25D366; color: white; border: none; padding: 6px 16px; border-radius: 20px; font-weight: 600; font-size: 12px; cursor: pointer; }
+
+        /* Header Layout */
+        .header { background-color: #FFFFFF; padding: 15px 5%; display: flex; flex-direction: column; align-items: center; }
+        .logo { font-family: 'Playfair Display', serif; font-size: 30px; color: var(--primary-color); letter-spacing: 5px; text-transform: uppercase; margin-bottom: 5px; text-align: center;}
+        
+        .announcement-bar { background-color: var(--primary-color); color: #FFFFFF; padding: 10px 0; font-size: 13px; font-weight: 500; text-transform: uppercase; overflow: hidden; white-space: nowrap; text-align: center;}
+        .marquee-text { display: inline-block; padding-left: 100%; animation: marquee 25s linear infinite; }
+        @keyframes marquee { 0% { transform: translateX(0); } 100% { transform: translateX(-100%); } }
+
+        /* TRUST BADGES & SLIDERS */
+        .auto-slider-container { width: 100%; overflow: hidden; padding: 20px 0; background: #fff; border-bottom: 1px solid #eee; position: relative; }
+        .auto-slider-track { display: flex; gap: 40px; animation: slideContinuous linear infinite; width: max-content; align-items: center; }
+        @keyframes slideContinuous { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+        
+        /* 🎯 SLIDER SPEEDS (Fixed) */
+        #trust-badges-track { animation-duration: 25s; } 
+        #founders-track { animation-duration: 25s; } 
+        #policies-track { animation-duration: 35s; } 
+        
+        .trust-badge-item { display: flex; flex-direction: column; align-items: center; gap: 5px; text-transform: uppercase; font-size: 12px; font-weight: 600; color: #555; white-space: nowrap;}
+        .trust-badge-icon { font-size: 26px; }
+
+        /* Hero Banner */
+        .hero { height: 30vh; min-height: 250px; background-color: #D6A7A9; display: flex; align-items: center; justify-content: center; text-align: center; padding: 0 20px;}
+        .hero-content h1 { font-family: 'Playfair Display', serif; font-size: 28px; color: #FFFFFF; margin-bottom: 5px; }
+        .hero-content p { font-size: 11px; color: #FFFFFF; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 15px; }
+        .btn-premium { display: inline-block; background-color: transparent; color: white; padding: 8px 25px; border: 1px solid white; font-size: 11px; text-transform: uppercase; border-radius: 2px;}
+
+        /* Insta Clean Profile Card */
+        .insta-section { padding: 40px 5%; background-color: #FFFFFF; text-align: center; border-bottom: 1px solid #EEE; }
+        .insta-profile-card { display: flex; align-items: center; justify-content: space-between; max-width: 400px; margin: 20px auto; padding: 15px 20px; background: #fff; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.06); border: 1px solid #eee; }
+        .insta-profile-left { display: flex; align-items: center; gap: 15px; }
+        .insta-profile-pic { width: 50px; height: 50px; border-radius: 50%; object-fit: cover; border: 2px solid #D6A7A9; }
+        .insta-profile-text { text-align: left; }
+        .insta-handle { font-size: 15px; font-weight: 600; color: #2C2C2C; margin-bottom: 2px; }
+        .insta-name { font-size: 12px; color: #777; margin: 0; }
+        .insta-follow-btn { background: #0095f6; color: white; padding: 6px 18px; border-radius: 6px; font-size: 13px; font-weight: 600; }
+        .btn-insta-gradient { display: inline-block; background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%); color: white; padding: 12px 25px; border-radius: 25px; font-weight: 500; font-size: 14px; box-shadow: 0 4px 15px rgba(220, 39, 67, 0.2); }
+
+        /* Product Grid */
+        .products-container { max-width: 1200px; margin: 0 auto; padding: 0 10px; }
+        .section-title { text-align: center; font-family: 'Playfair Display', serif; font-size: 28px; margin: 40px 0 20px; color: #2C2C2C;}
+        .cat-heading { font-family: 'Playfair Display', serif; font-size: 24px; color: var(--accent-color); letter-spacing: 1px; margin-bottom: 5px; }
+        .cat-sub { color: #666; font-size: 14px; margin-bottom: 20px; }
+        .products-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-bottom: 50px; }
+        
+        /* 🎯 FIX: FLEXBOX FOR PERFECT BUTTON ALIGNMENT */
+        .product-card { background: #FFFFFF; border-radius: 6px; box-shadow: 0 2px 8px rgba(0,0,0,0.05); overflow: hidden; border: 1px solid #f0f0f0; display: flex; flex-direction: column; height: 100%; }
+        .product-img { width: 100%; height: 220px; object-fit: cover; object-position: top; display: block; }
+        .product-details { padding: 12px 10px; text-align: center; display: flex; flex-direction: column; flex-grow: 1; justify-content: space-between; }
+        .product-name { font-size: 12px; margin-bottom: 4px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .product-price { font-size: 12px; color: var(--accent-color); margin-bottom: 8px; font-weight: 600; }
+        .btn-card { display: block; width: 100%; padding: 8px; background: var(--primary-color); color: white; font-size: 10px; border-radius: 3px; text-transform: uppercase; margin-top: auto; } 
+        
+        .view-more-mobile { display: flex; flex-direction: column; align-items: center; justify-content: center; background: linear-gradient(145deg, #ffffff, #fdf5f5); border: 1px dashed #D6A7A9; border-radius: 6px; padding: 15px; text-align: center; height: 100%; }
+        .view-more-icon { font-size: 26px; margin-bottom: 5px; }
+        .view-more-text { font-family: 'Playfair Display', serif; font-size: 14px; font-weight: 600; color: var(--primary-color); line-height: 1.2;}
+        .view-more-sub-text { font-size: 10px; color: #777; margin-top: 5px; }
+
+        .founder-card { text-align: center; min-width: 140px; }
+        .founder-img { width: 100px; height: 100px; border-radius: 50%; object-fit: cover; margin-bottom: 10px; border: 3px solid var(--accent-color); }
+        .founder-name { font-family: 'Playfair Display', serif; font-size: 16px; }
+
+        .policy-card-auto { background: #FFFFFF; padding: 25px 20px; border-radius: 8px; box-shadow: 0 4px 15px rgba(0,0,0,0.04); border-top: 3px solid var(--accent-color); text-align: left; }
+        .policy-card-auto h3 { font-family: 'Playfair Display', serif; font-size: 18px; color: var(--primary-color); margin-bottom: 10px; }
+        .policy-card-auto p { font-size: 13px; color: #555; line-height: 1.6; margin: 0; }
+
+        /* Footer */
+        .footer { background: #2C2C2C; color: #fff; text-align: center; padding: 40px 20px; font-size: 12px; }
+        .float-wa { position: fixed; bottom: 20px; right: 20px; background: #25D366; color: white; padding: 10px 20px; border-radius: 50px; font-size: 13px; z-index: 1000; box-shadow: 0 4px 12px rgba(0,0,0,0.15);}
+
+        /* 📱 MOBILE FIXES */
+        @media (max-width: 600px) {
+            .header { padding: 15px 5% 10px; }
+            .logo { font-size: 22px; margin-bottom: 5px; }
+            .cat-heading { font-size: 16px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; letter-spacing: 0; margin-bottom: 2px;}
+            .cat-sub { font-size: 11px; margin-bottom: 15px; }
+            .policy-card-auto { width: 85vw; max-width: 300px; white-space: normal; }
+        }
+
+        /* 💻 🎯 LAPTOP / DESKTOP FIXES */
+        @media (min-width: 900px) {
+            #installAppBanner { display: none !important; }
+            
+            .products-grid { grid-template-columns: repeat(4, 1fr) !important; gap: 20px; }
+            .product-img { height: 280px !important; object-fit: cover; }
+            
+            #founders .auto-slider-container, #policies .auto-slider-container { overflow: visible; padding: 0 5%; }
+            #founders-track, #policies-track {
+                animation: none !important;
+                display: grid;
+                grid-template-columns: repeat(3, 1fr);
+                gap: 30px;
+                width: 100%;
+                justify-content: center;
+                transform: translateX(0) !important;
+            }
+            .desktop-hide { display: none !important; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="master-header-wrapper">
+        <div id="installAppBanner" class="install-banner">
+            <div class="install-banner-content">
+                <img src="logo.png" alt="Icon" class="install-icon">
+                <div class="install-text">
+                    <strong>Goyal Garments App</strong>
+                    <span>Add to Home Screen</span>
+                </div>
+            </div>
+            <div class="install-actions">
+                <button id="installAppBtn" class="btn-install">INSTALL</button>
+                <button id="closeInstallBanner" class="btn-close-install">×</button>
+            </div>
+        </div>
+
+        <header class="header">
+            <div class="logo">Goyal Garments</div>
+        </header>
+
+        <div class="announcement-bar">
+            <div class="marquee-text">
+                🎉 Free Shipping on all orders above ₹999! | Premium Quality Assured      🚀 Fast Delivery Across India      ✨ Shop the Latest Ethnic Collection ✨
+            </div>
+        </div>
+    </div>
+
+    <div class="auto-slider-container">
+        <div class="auto-slider-track" id="trust-badges-track">
+            <div class="trust-badge-item"><span class="trust-badge-icon">🔒</span> Secure Checkout</div>
+            <div class="trust-badge-item"><span class="trust-badge-icon">⭐</span> Premium Quality</div>
+            <div class="trust-badge-item"><span class="trust-badge-icon">🚚</span> Fast Delivery</div>
+            <div class="trust-badge-item"><span class="trust-badge-icon">🔄</span> Easy Returns</div>
+            <div class="trust-badge-item"><span class="trust-badge-icon">🔒</span> Secure Checkout</div>
+            <div class="trust-badge-item"><span class="trust-badge-icon">⭐</span> Premium Quality</div>
+            <div class="trust-badge-item"><span class="trust-badge-icon">🚚</span> Fast Delivery</div>
+            <div class="trust-badge-item"><span class="trust-badge-icon">🔄</span> Easy Returns</div>
+        </div>
+    </div>
+    
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Elegance in Every Thread</h1>
+            <p>DISCOVER OUR EXCLUSIVE COLLECTION OF LADIES SUITS</p>
+            <a href="#cat-1" class="btn-premium">Explore Collection</a>
+        </div>
+    </section>
+
+    <section class="insta-section">
+        <h2 class="section-title" style="margin-top:0;">Store Tour & Reels</h2>
+        <div class="insta-profile-card">
+            <div class="insta-profile-left">
+                <img src="logo.png" alt="Goyal Garments" class="insta-profile-pic">
+                <div class="insta-profile-text">
+                    <h3 class="insta-handle">@goyalgarment</h3>
+                    <p class="insta-name">Goyal Garments Agra</p>
+                </div>
+            </div>
+            <a href="https://www.instagram.com/goyalgarment/" target="_blank" class="insta-follow-btn">Follow</a>
+        </div>
+        <div style="margin-top: 25px;">
+            <a href="https://www.instagram.com/goyalgarment/" target="_blank" class="btn-insta-gradient">📸 Follow for Daily Updates</a>
+        </div>
+    </section>
+
+    <div id="default-categories-section">
+        <div class="products-container" id="new-arrivals">
+            <h2 class="section-title">Shop by Category</h2>
+            
+            <div id="cat-1" style="text-align: center; margin-top: 30px;">
+                <h3 class="cat-heading">Comfort & Everyday Wear</h3>
+                <p class="cat-sub">Relaxing Nightwear, Trendy Co-ords & Classic Kurtis.</p>
+            </div>
+            <div class="products-grid">
+                <div class="product-card" id="nightwear">
+                    <img src="images/night-wear-7.jpg.jpeg" alt="Night Wear" class="product-img">
+                    <div class="product-details">
+                        <h3 class="product-name">Premium Night Wear</h3>
+                        <p class="product-price">Starts at ₹399</p>
+                        <a href="nightwear.html" class="btn-card">✨ View</a>
+                    </div>
+                </div>
+                <div class="product-card" id="coordset">
+                    <img src="images/co-ord-set-8.jpg.jpeg" alt="Co-ord Set" class="product-img">
+                    <div class="product-details">
+                        <h3 class="product-name">Stylish Co-ord Set</h3>
+                        <p class="product-price">Starts at ₹499</p>
+                        <a href="coordset.html" class="btn-card">✨ View</a>
+                    </div>
+                </div>
+                <div class="product-card" id="kurtis">
+                    <img src="images/classic-kurtis-9.jpg.jpeg" alt="Classic Kurtis" class="product-img">
+                    <div class="product-details">
+                        <h3 class="product-name">Classic Kurtis</h3>
+                        <p class="product-price">Starts at ₹199</p>
+                        <a href="kurtis.html" class="btn-card">✨ View</a>
+                    </div>
+                </div>
+                <a href="#cat-2" class="view-more-mobile">
+                    <div class="view-more-icon">✨</div>
+                    <div class="view-more-text">Explore<br>More</div>
+                    <div class="view-more-sub-text">Next Category ➔</div>
+                </a>
+            </div>
+
+            <div id="cat-2" style="text-align: center; margin-top: 30px;">
+                <h3 class="cat-heading">Casual & Western Collection</h3>
+                <p class="cat-sub">Comfortable everyday styles and modern fits.</p>
+            </div>
+            <div class="products-grid">
+                <div class="product-card" id="cottonwear">
+                    <img src="images/classic-cotton-wear-4.jpg.jpeg" alt="Classic Cotton Wear" class="product-img">
+                    <div class="product-details">
+                        <h3 class="product-name">Classic Cotton Wear</h3>
+                        <p class="product-price">Starts at ₹699</p>
+                        <a href="cottonwear.html" class="btn-card">✨ View</a>
+                    </div>
+                </div>
+                <div class="product-card" id="dailywear">
+                    <img src="images/daily-wear-collection-5.jpg.jpeg" alt="Daily Wear Collection" class="product-img">
+                    <div class="product-details">
+                        <h3 class="product-name">Daily Wear Collection</h3>
+                        <p class="product-price">Starts at ₹499</p>
+                        <a href="dailywear.html" class="btn-card">✨ View</a>
+                    </div>
+                </div>
+                <div class="product-card" id="westernwear">
+                    <img src="images/western-wear-6.jpg.jpeg" alt="Western Wear" class="product-img">
+                    <div class="product-details">
+                        <h3 class="product-name">Western Wear</h3>
+                        <p class="product-price">Starts at ₹299</p>
+                        <a href="westernwear.html" class="btn-card">✨ View</a>
+                    </div>
+                </div>
+                <a href="#cat-3" class="view-more-mobile">
+                    <div class="view-more-icon">✨</div>
+                    <div class="view-more-text">Explore<br>More</div>
+                    <div class="view-more-sub-text">Next Category ➔</div>
+                </a>
+            </div>
+
+            <div id="cat-3" style="text-align: center; margin-top: 30px;">
+                <h3 class="cat-heading">Festive & Designer Collection</h3>
+                <p class="cat-sub">Exclusive designs for your special moments.</p>
+            </div>
+            <div class="products-grid">
+                <div class="product-card" id="partywear">
+                    <img src="images/party-wear-1.jpg.jpeg" alt="Premium Party Wear" class="product-img">
+                    <div class="product-details">
+                        <h3 class="product-name">Premium Party Wear</h3>
+                        <p class="product-price">Starts at ₹1,599</p>
+                        <a href="partywear.html" class="btn-card">✨ View</a>
+                    </div>
+                </div>
+                <div class="product-card" id="festivewear">
+                    <img src="images/elegant-festive-wear-2.jpg.jpeg" alt="Elegant Festive Wear" class="product-img">
+                    <div class="product-details">
+                        <h3 class="product-name">Elegant Festive Wear</h3>
+                        <p class="product-price">Starts at ₹1,199</p>
+                        <a href="festivewear.html" class="btn-card">✨ View</a>
+                    </div>
+                </div>
+                <div class="product-card" id="designersuit">
+                    <img src="images/designer-suit-3.jpg.jpeg" alt="Designer Suit" class="product-img">
+                    <div class="product-details">
+                        <h3 class="product-name">Designer Suit</h3>
+                        <p class="product-price">Starts at ₹1,999</p>
+                        <a href="designersuit.html" class="btn-card">✨ View</a>
+                    </div>
+                </div>
+                <a href="#our-story" class="view-more-mobile">
+                    <div class="view-more-icon">✨</div>
+                    <div class="view-more-text">Explore<br>More</div>
+                    <div class="view-more-sub-text">View Details ➔</div>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <section id="our-story" style="background-color: #FFFFFF; padding: 60px 5%; text-align: center; border-top: 1px solid #EEE; border-bottom: 1px solid #EEE;">
+        <div style="max-width: 800px; margin: 0 auto;">
+            <h2 style="font-family: 'Playfair Display', serif; font-size: 34px; font-weight: 700; color: #2C2C2C; margin-bottom: 10px;">Our Story</h2>
+            <div style="width: 80px; height: 3px; background-color: var(--accent-color); margin: 0 auto 20px auto;"></div>
+            <p style="font-size: 16px; color: #555; margin-bottom: 15px; line-height: 1.8; font-weight: 300;">Welcome to Goyal Garments. Located in the heart of Agra, we are dedicated to bringing you the finest collection of ladies' suits and premium ethnic wear.</p>
+            <p style="font-size: 16px; color: #555; line-height: 1.8; font-weight: 300;">Founded by Rajat Goyal, Sakshi Goyal & Lakhan Singhal, our boutique focuses on delivering unmatched quality, beautiful embroidery, and the latest trends.</p>
+        </div>
+    </section>
+
+    <section id="founders" style="padding: 40px 0; background: #FDFBFA;">
+        <h2 class="section-title" style="margin-top:0;">Meet the Founders</h2>
+        <div class="auto-slider-container" style="background: transparent; border:none;">
+            <div class="auto-slider-track" id="founders-track">
+                <div class="founder-card"><img src="images/founder1.jpg.jpeg" class="founder-img"><h4 class="founder-name">Rajat Goyal</h4></div>
+                <div class="founder-card"><img src="images/founder2.jpg.jpeg" class="founder-img"><h4 class="founder-name">Sakshi Goyal</h4></div>
+                <div class="founder-card"><img src="images/founder3.jpg.jpeg" class="founder-img"><h4 class="founder-name">Lakhan Singhal</h4></div>
+                <div class="founder-card desktop-hide"><img src="images/founder1.jpg.jpeg" class="founder-img"><h4 class="founder-name">Rajat Goyal</h4></div>
+                <div class="founder-card desktop-hide"><img src="images/founder2.jpg.jpeg" class="founder-img"><h4 class="founder-name">Sakshi Goyal</h4></div>
+                <div class="founder-card desktop-hide"><img src="images/founder3.jpg.jpeg" class="founder-img"><h4 class="founder-name">Lakhan Singhal</h4></div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" style="padding: 50px 5%; background-color: #FFFFFF; text-align: center;">
+        <h2 class="section-title" style="margin-top:0;">Visit Our Store</h2>
+        <div style="max-width: 600px; margin: 0 auto;">
+            <div style="background: #f9f9f9; padding: 25px 15px; border-radius: 8px; box-shadow: 0 4px 15px rgba(0,0,0,0.02);">
+                <p style="color: #555; font-size: 14px; margin-bottom: 20px;"><strong>Goyal Garments</strong><br>Shop No 22,23 Subhash Bazar, Agra</p>
+                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3549.400553850062!2d78.0166299150537!3d27.185202883011333!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x397471253456789%3A0x123456789abcdef!2sSubhash%20Bazar%2C%20Agra%2C%20Uttar%20Pradesh!5e0!3m2!1sen!2sin!4v1700000000000!5m2!1sen!2sin" width="100%" height="200" style="border:0; border-radius: 8px;" allowfullscreen="" loading="lazy"></iframe>
+            </div>
+        </div>
+    </section>
+
+    <section id="policies" style="padding: 50px 0; background-color: #FDFBFA; text-align: center;">
+        <h2 class="section-title" style="margin-top:0;">Store Policies</h2>
+        <div class="auto-slider-container" style="background: transparent; border:none; padding-top:10px;">
+            <div class="auto-slider-track" id="policies-track">
+                <div class="policy-card-auto">
+                    <h3>Premium Shipping</h3>
+                    <p>All orders are processed within 24 hours. Enjoy free standard delivery on orders above ₹999. Tracking details will be shared via WhatsApp once dispatched.</p>
+                </div>
+                <div class="policy-card-auto">
+                    <h3>Return & Refund</h3>
+                    <p>We offer a hassle-free 7-day return policy. Items must be unworn, unwashed, and with original tags intact. Refunds are initiated safely within 3-5 working days.</p>
+                </div>
+                <div class="policy-card-auto">
+                    <h3>Privacy Policy</h3>
+                    <p>Your privacy is our utmost priority. We only collect necessary information for processing your orders. Your details are encrypted and never shared with third parties.</p>
+                </div>
+                <div class="policy-card-auto desktop-hide">
+                    <h3>Premium Shipping</h3>
+                    <p>All orders are processed within 24 hours. Enjoy free standard delivery on orders above ₹999. Tracking details will be shared via WhatsApp once dispatched.</p>
+                </div>
+                <div class="policy-card-auto desktop-hide">
+                    <h3>Return & Refund</h3>
+                    <p>We offer a hassle-free 7-day return policy. Items must be unworn, unwashed, and with original tags intact. Refunds are initiated safely within 3-5 working days.</p>
+                </div>
+                <div class="policy-card-auto desktop-hide">
+                    <h3>Privacy Policy</h3>
+                    <p>Your privacy is our utmost priority. We only collect necessary information for processing your orders. Your details are encrypted and never shared with third parties.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="logo" style="color: white; font-size: 22px; margin-bottom: 5px;">Goyal Garments</div>
+        <p style="color: #BBB; margin-bottom: 10px;">Your Trusted Destination for Ladies Wear in Agra.</p>
+        <p style="color: #BBB; font-size: 11px; margin-bottom: 20px; letter-spacing: 1px;">GSTIN: 09IYVPS8896F1ZV</p>
+        <p>© 2026 Goyal Garments. All Rights Reserved.</p>
+    </footer>
+
+    <a href="#" id="floating-wa-btn" target="_blank" class="float-wa">💬 Chat</a>
+
+    <script>
+        var isTestingMode = true; 
+        var businessWhatsAppNumber = "918791176641"; 
+        
+        var isCategoryLive = {
+            "partywear": false, "festivewear": false, "designersuit": false,
+            "cottonwear": false, "dailywear": false, "westernwear": false, 
+            "nightwear": true, "coordset": true, "kurtis": false       
+        };
+
+        document.addEventListener("DOMContentLoaded", function() {
+            // App Install Logic
+            let deferredPrompt;
+            const installBanner = document.getElementById('installAppBanner');
+            if(installBanner && window.innerWidth < 900) installBanner.style.display = 'flex'; 
+
+            window.addEventListener('beforeinstallprompt', (e) => {
+                e.preventDefault();
+                deferredPrompt = e;
+                if(installBanner && window.innerWidth < 900) installBanner.style.display = 'flex';
+            });
+
+            document.getElementById('installAppBtn')?.addEventListener('click', async () => {
+                if (deferredPrompt) {
+                    deferredPrompt.prompt();
+                    const { outcome } = await deferredPrompt.userChoice;
+                    if (outcome === 'accepted') { installBanner.style.display = 'none'; }
+                    deferredPrompt = null;
+                } else {
+                    alert("App Install karne ke liye: Browser menu (3 dots) dabayein aur 'Add to Home Screen' select karein.");
+                }
+            });
+
+            document.getElementById('closeInstallBanner')?.addEventListener('click', () => { installBanner.style.display = 'none'; });
+
+            // Coming Soon Logic for Homepage Categories
+            Object.keys(isCategoryLive).forEach(function(id) {
+                if (isCategoryLive[id] === true) {
+                    var el = document.getElementById(id);
+                    if (el) {
+                        el.setAttribute("data-status", "coming-soon");
+                        var priceEl = el.querySelector(".product-price");
+                        if (priceEl) priceEl.innerText = "Coming Soon... ✨";
+                        var linkEl = el.querySelector(".btn-card");
+                        if (linkEl) {
+                            linkEl.innerText = "🚨 Coming Soon";
+                            linkEl.href = "#"; 
+                            linkEl.addEventListener("click", function(e) { e.preventDefault(); });
+                        }
+                    }
+                }
+            });
+
+            // WhatsApp Logic
+            var waBtn = document.getElementById("floating-wa-btn");
+            if (waBtn) {
+                 waBtn.href = "https://wa.me/" + businessWhatsAppNumber + "?text=" + encodeURIComponent("Hello Goyal Garments! 👋");
+                 waBtn.addEventListener('click', function(e) {
+                     if (isTestingMode) {
+                         e.preventDefault();
+                         alert("Goyal Garments Online Store abhi Testing Mode mein hai. WhatsApp Chat jaldi shuru hogi! ✨");
+                     }
+                 });
+            }
+        });
+    </script>
+</body>
+</html>

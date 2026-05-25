@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pure Cotton Collection | Goyal Garments</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="manifest" href="manifest.json">
+    
+    <style>
+        /* Modern Reset */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Poppins', sans-serif; background-color: #FDFBFA; color: #2C2C2C; line-height: 1.6; scroll-behavior: smooth; }
+        a { text-decoration: none; color: inherit; transition: 0.3s; }
+        ul { list-style: none; }
+
+        /* 🎯 MASTER STICKY HEADER */
+        .master-header-wrapper { position: sticky; top: 0; z-index: 2000; background: #FFFFFF; box-shadow: 0 4px 15px rgba(0,0,0,0.06); }
+
+        /* 📱 PREMIUM APP INSTALL BANNER */
+        .install-banner { display: none; background: linear-gradient(90deg, #4A040E, #8C1C2A); color: white; padding: 10px 15px; align-items: center; justify-content: space-between; border-bottom: 2px solid #D6A7A9; }
+        .install-banner-content { display: flex; align-items: center; gap: 12px; }
+        .install-icon { width: 38px; height: 38px; border-radius: 8px; background: white; padding: 2px; object-fit: contain; }
+        .install-text { display: flex; flex-direction: column; }
+        .install-text strong { font-size: 14px; letter-spacing: 0.5px; font-weight: 600; }
+        .install-text span { font-size: 11px; opacity: 0.9; }
+        .install-actions { display: flex; align-items: center; gap: 12px; }
+        .btn-install { background: #25D366; color: white; border: none; padding: 6px 16px; border-radius: 20px; font-weight: 600; font-size: 12px; cursor: pointer; text-transform: uppercase; box-shadow: 0 2px 5px rgba(0,0,0,0.2); }
+        .btn-close-install { background: none; border: none; color: white; font-size: 20px; cursor: pointer; opacity: 0.8; padding: 0 5px; }
+
+        /* Free Shipping Bar */
+        .cat-announcement-bar { background-color: #2C2C2C; color: #FFFFFF; padding: 10px 0; font-size: 13px; font-weight: 500; letter-spacing: 1px; text-transform: uppercase; overflow: hidden; white-space: nowrap; }
+        .cat-marquee-text { display: inline-block; padding-left: 100%; animation: cat-marquee-anim 25s linear infinite; }
+        @keyframes cat-marquee-anim { 0% { transform: translateX(0); } 100% { transform: translateX(-100%); } }
+
+        /* Header / Logo */
+        .header { padding: 20px 5% 15px; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+        .logo { font-family: 'Playfair Display', serif; font-size: 34px; font-weight: 500; color: #4A040E; letter-spacing: 7px; text-transform: uppercase; margin-bottom: 12px; white-space: nowrap; text-shadow: 1px 1px 4px rgba(0,0,0,0.05); }
+        .nav-menu { display: flex; gap: 40px; padding: 0; margin: 0; }
+        .nav-link { font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: 2px; color: #333; }
+        .nav-link:hover { color: #A33A44; }
+
+        /* Category Banner */
+        .category-header { background-color: #D6A7A9; padding: 50px 20px; text-align: center; color: white; }
+        .category-header h1 { font-family: 'Playfair Display', serif; font-size: 46px; margin-bottom: 10px; text-shadow: 2px 2px 8px rgba(0,0,0,0.2); }
+        .category-header p { font-size: 16px; letter-spacing: 2px; text-transform: uppercase; font-weight: 300; }
+
+        /* Products Grid */
+        .products-container { max-width: 1200px; margin: 60px auto; padding: 0 5%; }
+        .products-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; }
+
+        /* Product Card */
+        .product-card { background: #FFFFFF; border-radius: 8px; overflow: hidden; box-shadow: 0 4px 15px rgba(0,0,0,0.04); transition: transform 0.3s ease; display: flex; flex-direction: column; height: 100%; position: relative; border: 1px solid #f0f0f0; }
+        .product-card:hover { transform: translateY(-8px); box-shadow: 0 10px 25px rgba(0,0,0,0.08); }
+        .product-img { width: 100%; height: 420px; object-fit: contain; display: block; border-bottom: 1px solid #F0F0F0; background-color: #f5f5f5; cursor: zoom-in; }
+        
+        .tag-label { position: absolute; top: 15px; left: 15px; background: #A33A44; color: white; padding: 5px 12px; font-size: 11px; font-weight: 600; text-transform: uppercase; border-radius: 3px; letter-spacing: 1px; z-index: 10; box-shadow: 0 2px 5px rgba(0,0,0,0.2); }
+        
+        .product-details { padding: 25px 20px; text-align: center; flex-grow: 1; display: flex; flex-direction: column; justify-content: space-between;}
+        .product-name { font-family: 'Playfair Display', serif; font-size: 20px; margin-bottom: 5px; color: #2C2C2C; font-weight: 500; }
+        .product-desc { font-size: 12px; color: #777; margin-bottom: 12px; font-style: italic; }
+        
+        /* Special Price Formatting */
+        .price-container { margin-bottom: 15px; text-align: center; }
+        .old-mrp { font-size: 14px; color: #888888; text-decoration: line-through; margin-right: 8px; }
+        .discount-tag { color: #25D366; font-size: 13px; font-weight: 600; }
+        .final-selling-price { font-size: 19px; font-weight: 600; color: #A33A44; margin-top: 2px; }
+
+        /* Size & Qty Selectors */
+        .product-options { display: flex; gap: 8px; margin-bottom: 15px; justify-content: center; width: 100%; }
+        .size-select, .qty-input { padding: 8px 10px; border: 1px solid #DDD; border-radius: 4px; font-family: 'Poppins', sans-serif; font-size: 13px; color: #333; background: #FFF; outline: none; }
+        .size-select { width: 65%; cursor: pointer; } 
+        .qty-input { width: 30%; text-align: center; }
+
+        /* Buttons Layout */
+        .card-buttons { display: flex; flex-direction: column; gap: 10px; margin-top: auto; }
+        .btn-card { width: 100%; padding: 12px 10px; border-radius: 4px; font-size: 14px; font-weight: 500; color: white; display: flex; align-items: center; justify-content: center; gap: 8px; text-transform: uppercase; letter-spacing: 1px; border: none; cursor: pointer; font-family: 'Poppins', sans-serif;}
+        .btn-whatsapp { background-color: #25D366; }
+        .btn-insta-card { background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%); }
+
+        /* Footer Section */
+        .footer { background-color: #2C2C2C; color: #FFFFFF; text-align: center; padding: 60px 20px; margin-top: 50px; }
+        .footer-logo { font-family: 'Playfair Display', serif; color: white; font-size: 26px; font-weight: 700; margin-bottom: 10px; }
+        .btn-insta-follow { display: inline-block; background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%); color: white; padding: 12px 25px; border-radius: 25px; font-weight: 500; font-size: 14px; margin: 20px 0; }
+
+        /* 📸 PREMIUM IMAGE SLIDER MODAL */
+        #imgModal { display: none; position: fixed; z-index: 3000; left: 0; top: 0; width: 100%; height: 100%; overflow: hidden; background-color: rgba(0,0,0,0.95); }
+        .modal-wrapper { position: relative; width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; }
+        .modal-content { max-width: 90%; max-height: 85vh; object-fit: contain; animation: zoomIn 0.3s; cursor: default; }
+        @keyframes zoomIn { from {transform:scale(0.9); opacity:0} to {transform:scale(1); opacity:1} }
+        
+        .close-modal { position: absolute; top: 20px; right: 30px; color: white; font-size: 40px; font-weight: bold; cursor: pointer; z-index: 3010; opacity: 0.8; transition: 0.3s; }
+        .close-modal:hover { opacity: 1; }
+        
+        .prev-img, .next-img { cursor: pointer; position: absolute; top: 50%; transform: translateY(-50%); padding: 15px 20px; color: white; font-weight: bold; font-size: 28px; transition: 0.3s; border-radius: 50%; background-color: rgba(255, 255, 255, 0.1); user-select: none; z-index: 3010; }
+        .prev-img { left: 5%; }
+        .next-img { right: 5%; }
+        .prev-img:hover, .next-img:hover { background-color: rgba(255, 255, 255, 0.3); }
+
+        /* =========================================
+           📱 PREMIUM MOBILE DESIGN 
+           ========================================= */
+        @media (max-width: 900px) { 
+            .products-grid { grid-template-columns: repeat(2, 1fr); gap: 20px; } 
+        }
+        
+        @media (max-width: 600px) { 
+            .products-container { margin: 30px auto; padding: 0 10px; }
+            .products-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; } 
+            
+            .header { padding: 15px 5% 10px; }
+            .logo { font-size: 22px; margin-bottom: 8px; letter-spacing: 3px; }
+            .nav-link { font-size: 11px; letter-spacing: 1px; }
+            
+            .category-header { padding: 30px 15px; }
+            .category-header h1 { font-size: 28px; margin-bottom: 5px; }
+            .category-header p { font-size: 12px; }
+
+            .product-card { border-radius: 6px; box-shadow: 0 2px 8px rgba(0,0,0,0.05); }
+            .product-img { height: 280px; object-fit: contain; background-color: #f5f5f5; } 
+            
+            .tag-label { top: 8px; left: 8px; padding: 3px 8px; font-size: 9px; }
+            
+            .product-details { padding: 12px 10px; }
+            .product-name { font-size: 13px; margin-bottom: 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+            .product-desc { display: none; } 
+            
+            .price-container { margin-bottom: 10px; }
+            .old-mrp { font-size: 11px; margin-right: 4px; }
+            .discount-tag { font-size: 11px; }
+            .final-selling-price { font-size: 14px; margin-top: 0; }
+
+            .product-options { gap: 4px; margin-bottom: 10px; }
+            .size-select, .qty-input { padding: 6px 4px; font-size: 11px; border-radius: 3px; }
+            .card-buttons { gap: 6px; }
+            .btn-card { padding: 8px 4px; font-size: 10px; font-weight: 600; border-radius: 3px; letter-spacing: 0.5px;}
+            
+            .prev-img, .next-img { padding: 10px 15px; font-size: 20px; }
+            .prev-img { left: 2%; }
+            .next-img { right: 2%; }
+            .close-modal { top: 15px; right: 20px; font-size: 35px; }
+            
+            .footer { padding: 40px 15px; margin-top: 30px; }
+            .footer-logo { font-size: 22px; }
+            .btn-insta-follow { padding: 10px 20px; font-size: 12px; }
+        }
+
+        /* 💻 LAPTOP VIEW BANNER HIDE FIX */
+        @media (min-width: 900px) {
+            #installAppBanner { display: none !important; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="master-header-wrapper">
+        
+        <div id="installAppBanner" class="install-banner">
+            <div class="install-banner-content">
+                <img src="logo.png" alt="Icon" class="install-icon">
+                <div class="install-text">
+                    <strong>Goyal Garments App</strong>
+                    <span>Add to Home Screen</span>
+                </div>
+            </div>
+            <div class="install-actions">
+                <button id="installAppBtn" class="btn-install">INSTALL</button>
+                <button id="closeInstallBanner" class="btn-close-install">&times;</button>
+            </div>
+        </div>
+
+        <div class="cat-announcement-bar">
+            <div class="cat-marquee-text">
+                🎉 Free Shipping on all orders above ₹999! | Premium Quality Assured &nbsp;&nbsp;&nbsp;&nbsp; 🚀 Fast Delivery Across India &nbsp;&nbsp;&nbsp;&nbsp; ✨ Shop the Latest Ethnic Collection ✨
+            </div>
+        </div>
+
+        <header class="header">
+            <div class="logo">Goyal Garments</div>
+            <nav>
+                <ul class="nav-menu">
+                    <li><a href="index.html#cat-1" class="nav-link">🔙 Back to Home</a></li>
+                </ul>
+            </nav>
+        </header>
+
+    </div>
+
+    <div id="imgModal" onclick="closeModal()">
+        <span class="close-modal">&times;</span>
+        <div class="modal-wrapper">
+            <span class="prev-img" id="prevImgBtn" onclick="changeImage(-1, event)">&#10094;</span>
+            <img class="modal-content" id="zoomedImg" onclick="event.stopPropagation()">
+            <span class="next-img" id="nextImgBtn" onclick="changeImage(1, event)">&#10095;</span>
+        </div>
+    </div>
+
+    <section class="category-header">
+        <h1>Pure Cotton Collection</h1>
+        <p>Breathable, comfortable, and elegant everyday wear</p>
+    </section>
+
+    <div class="products-container">
+        <div class="products-grid" id="auto-product-grid"></div>
+    </div>
+
+    <footer class="footer">
+        <div class="footer-logo">Goyal Garments</div>
+        <p>Your Trusted Destination for Ladies Wear in Agra.</p>
+        <a href="https://www.instagram.com/goyalgarment/" target="_blank" class="btn-insta-follow">📸 Follow us on Instagram</a>
+        <p>&copy; 2026 Goyal Garments. All Rights Reserved.</p>
+    </footer>
+
+    <script>
+        // ============================================================
+        // ⚙️ APP INSTALL LOGIC
+        // ============================================================
+        let deferredPrompt;
+        const installBanner = document.getElementById('installAppBanner');
+        const installBtn = document.getElementById('installAppBtn');
+        const closeBtn = document.getElementById('closeInstallBanner');
+
+        if(window.innerWidth < 900) installBanner.style.display = 'flex'; 
+
+        window.addEventListener('beforeinstallprompt', (e) => {
+            e.preventDefault();
+            deferredPrompt = e;
+            if(window.innerWidth < 900) installBanner.style.display = 'flex';
+        });
+
+        installBtn.addEventListener('click', async () => {
+            if (deferredPrompt) {
+                deferredPrompt.prompt();
+                const { outcome } = await deferredPrompt.userChoice;
+                if (outcome === 'accepted') { installBanner.style.display = 'none'; }
+                deferredPrompt = null;
+            } else {
+                alert("App Install karne ke liye: Browser menu (3 dots) dabayein aur 'Add to Home Screen' select karein.");
+            }
+        });
+
+        closeBtn.addEventListener('click', () => { installBanner.style.display = 'none'; });
+
+        var isTestingMode = true; 
+        var businessWhatsAppNumber = "919058988801"; 
+        
+        // ============================================================
+        // 📦 COTTON WEAR MASTER PRODUCT STOCK
+        // ============================================================
+        const myProducts = [
+            {
+                id: "cotton1",
+                // 🎯 FOLDER PATH (Yahan Cotton Wear ka path diya hai)
+                folder: "images/cottonwear/product1/",
+                totalPhotos: 2, // Example ke liye 2 photos
+                ext: "jpg",
+                name: "Pure Cotton Jaipuri Print Suit",
+                mrp: 1499,
+                price: 899,
+                tag: "Best Seller",
+                desc: "",
+                instaLink: "https://www.instagram.com/goyalgarment/",
+                availableSizes: ["M", "L", "XL", "XXL"] 
+            },
+            {
+                id: "cotton2",
+                folder: "images/cottonwear/product2/",
+                totalPhotos: 1,
+                ext: "jpg",
+                name: "Comfortable Cotton Anarkali",
+                mrp: 1899,
+                price: 1199,
+                tag: "",
+                desc: "",
+                instaLink: "https://www.instagram.com/goyalgarment/",
+                availableSizes: ["S", "M", "L", "XL"] 
+            },
+            {
+                id: "cotton3",
+                folder: "images/cottonwear/product3/",
+                totalPhotos: 1,
+                ext: "jpg",
+                name: "Daily Wear Cotton Kurti Pant Set",
+                mrp: 1299,
+                price: 699,
+                tag: "New Arrival",
+                desc: "",
+                instaLink: "https://www.instagram.com/goyalgarment/",
+                availableSizes: ["L", "XL", "XXL"] 
+            }
+            // Naye products dalne ke liye upar wala bracket copy karke yahan paste karein
+        ];
+
+        // ============================================================
+        // 🚀 SYSTEM AUTO-GENERATOR
+        // ============================================================
+        const grid = document.getElementById("auto-product-grid");
+        const productImagesMap = {};
+
+        myProducts.forEach(product => {
+            let discount = Math.round(((product.mrp - product.price) / product.mrp) * 100);
+            
+            let generatedImages = [];
+            for (let i = 1; i <= product.totalPhotos; i++) {
+                generatedImages.push(product.folder + i + "." + product.ext);
+            }
+            productImagesMap[product.id] = generatedImages;
+
+            let sizeOptions = product.availableSizes.map(size => {
+                return `<option value="${size}">Size: ${size}</option>`;
+            }).join("");
+
+            let cardHTML = `
+            <div class="product-card" id="${product.id}">
+                ${product.tag ? `<div class="tag-label">${product.tag}</div>` : ''}
+                <img src="${generatedImages[0]}" alt="${product.name}" class="product-img" onclick="openSliderModal('${product.id}')">
+                <div class="product-details">
+                    <h3 class="product-name">${product.name}</h3>
+                    ${product.desc ? `<p class="product-desc">${product.desc}</p>` : ''}
+                    <div class="price-container">
+                        <span class="old-mrp">MRP: ₹${product.mrp}</span>
+                        <span class="discount-tag">(${discount}% OFF)</span>
+                        <div class="final-selling-price">Special Price: ₹${product.price}</div>
+                    </div>
+                    <div class="product-options">
+                        <select class="size-select">
+                            ${sizeOptions}
+                        </select>
+                        <input type="number" class="qty-input" value="1" min="1" placeholder="Qty">
+                    </div>
+                    <div class="card-buttons">
+                        <button onclick="sendWhatsAppOrder('${product.name}', '₹${product.price}', this)" class="btn-card btn-whatsapp">💬 Order on WhatsApp</button>
+                        <a href="${product.instaLink}" target="_blank" class="btn-card btn-insta-card">📸 View on Instagram</a>
+                    </div>
+                </div>
+            </div>
+            `;
+            grid.innerHTML += cardHTML;
+        });
+
+        // WhatsApp Order Logic
+        function sendWhatsAppOrder(productName, price, button) {
+            if (isTestingMode) {
+                alert("Goyal Garments Online Store abhi Testing Mode mein hai. Orders jaldi shuru honge! ✨");
+                return; 
+            }
+            var card = button.closest('.product-card');
+            var productDetails = button.closest('.product-details');
+            var suitId = card.id;
+            var size = productDetails.querySelector('.size-select').value;
+            var qty = productDetails.querySelector('.qty-input').value;
+            var exactProductLink = window.location.href.split('#')[0] + "#" + suitId;
+            var message = "Hello Goyal Garments! 👋\n\nI want to buy this product:\n📦 *Product:* " + productName + " (" + price + ")\n📏 *Size:* " + size + "\n🔢 *Quantity:* " + qty + " Piece(s)\n🔗 *Product Link:* " + exactProductLink + "\n\nPlease confirm availability. Thanks!";
+            window.open("https://wa.me/" + businessWhatsAppNumber + "?text=" + encodeURIComponent(message), '_blank');
+        }
+
+        // ============================================================
+        // 📸 PRO IMAGE SLIDER LOGIC
+        // ============================================================
+        var modal = document.getElementById("imgModal");
+        var modalImg = document.getElementById("zoomedImg");
+        var prevBtn = document.getElementById("prevImgBtn");
+        var nextBtn = document.getElementById("nextImgBtn");
+        
+        let currentImageArray = [];
+        let currentImageIndex = 0;
+
+        function openSliderModal(productId) { 
+            const imagesList = productImagesMap[productId];
+            
+            if(imagesList && imagesList.length > 0) {
+                currentImageArray = imagesList;
+                currentImageIndex = 0; 
+                
+                modalImg.src = currentImageArray[currentImageIndex];
+                modal.style.display = "block";
+                
+                if(currentImageArray.length > 1) {
+                    prevBtn.style.display = "block";
+                    nextBtn.style.display = "block";
+                } else {
+                    prevBtn.style.display = "none";
+                    nextBtn.style.display = "none";
+                }
+            }
+        }
+
+        function changeImage(direction, event) {
+            event.stopPropagation(); 
+            currentImageIndex += direction;
+            
+            if(currentImageIndex >= currentImageArray.length) {
+                currentImageIndex = 0; 
+            } else if (currentImageIndex < 0) {
+                currentImageIndex = currentImageArray.length - 1; 
+            }
+            
+            modalImg.src = currentImageArray[currentImageIndex];
+        }
+
+        function closeModal() { 
+            modal.style.display = "none"; 
+        }
+    </script>
+</body>
+</html>
